@@ -13,7 +13,6 @@ export default function App() {
   
   const audioRef = useRef(null);
 
-  // Ambil nama tamu dari URL (?to=Nama) saat komponen pertama kali dimuat
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const toParam = params.get('to');
@@ -24,7 +23,6 @@ export default function App() {
     }
   }, []);
 
-  // Fungsi saat tombol "BUKA UNDANGAN" diklik
   const handleOpenInvitation = () => {
     setIsOpen(true);
     if (audioRef.current) {
@@ -35,7 +33,6 @@ export default function App() {
     }
   };
 
-  // Fungsi Play / Pause musik
   const toggleMusic = () => {
     if (audioRef.current) {
       if (isPlaying) {
@@ -47,7 +44,6 @@ export default function App() {
     }
   };
 
-  // Fungsi kirim WhatsApp
   const sendWhatsApp = (phone, recipientName) => {
     if (!attendanceType) {
       alert('Silakan pilih jenis kehadiran terlebih dahulu (Hadir Sendiri atau Bersama Rombongan).');
@@ -60,10 +56,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-900 flex justify-center items-start sm:items-center sm:py-8 font-sans">
-      {/* Elemen Audio Tersembunyi */}
       <audio ref={audioRef} src="/musik.mp3" loop />
 
-      {/* Container Utama (Mobile First, Max 480px) */}
       <div className="w-full max-w-[480px] bg-gradient-to-b from-[#0284C7] to-[#0369A1] min-h-screen sm:min-h-[800px] sm:rounded-2xl sm:shadow-2xl overflow-hidden relative text-white">
         
         {/* ================= LAYAR SAMPUL (COVER) ================= */}
@@ -93,14 +87,27 @@ export default function App() {
         {/* ================= ISI HALAMAN UTAMA ================= */}
         {isOpen && (
           <div className="pb-24 animate-fade-in">
-            {/* 1. Header */}
+            
+            {/* 1. Header — DENGAN SALAM & KALIMAT SYUKUR */}
             <div className="text-center pt-10 pb-8 px-6">
               <Sparkles className="w-10 h-10 text-[#FACC15] mx-auto mb-4" />
               <h1 className="text-3xl font-bold text-white mb-2">TWINS</h1>
               <p className="text-xl font-semibold text-blue-100 mb-6">Cafe - Resto - Kolam Renang</p>
+              
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                {/* Salam Arab */}
+                <p 
+                  className="text-2xl font-bold text-[#FACC15] mb-5 leading-relaxed" 
+                  dir="rtl" 
+                  lang="ar"
+                  style={{ fontFamily: "'Amiri', 'Traditional Arabic', serif" }}
+                >
+                  ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّٰهِ وَبَرَكَاتُهُ
+                </p>
+
+                {/* Kalimat Syukur & Undangan */}
                 <p className="text-base leading-relaxed text-white">
-                  Dengan penuh sukacita, kami mengundang Bapak/I Saudara/i untuk hadir dalam acara <strong>Soft Opening</strong> kami. Mari rayakan keseruan bersama keluarga dan teman-teman!
+                  Tanpa mengurangi rasa syukur kepada Allah SWT atas segala berkah dan rahmat-Nya, dengan penuh sukacita kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara <strong>Soft Opening</strong> Twins Cafe - Resto - Kolam Renang.
                 </p>
               </div>
             </div>
@@ -266,7 +273,7 @@ export default function App() {
             {/* Footer */}
             <div className="text-center pb-8 px-6">
               <p className="text-sm text-blue-100">
-                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/I Saudara/i berkenan hadir.
+                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.
               </p>
               <p className="text-lg font-bold text-white mt-4">Salam Hangat,<br />Manajemen Twins</p>
             </div>
