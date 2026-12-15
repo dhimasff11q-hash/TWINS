@@ -253,14 +253,14 @@ export default function App() {
 
                 <div className="space-y-3">
                   <button
-                    onClick={() => sendWhatsApp('6281338378723', 'Admin Twins')}
+                    onClick={() => sendWhatsApp('6281338378733', 'Admin Twins')}
                     className="w-full bg-green-500 hover:bg-green-600 text-white font-bold text-base py-4 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md"
                   >
                     <Send className="w-5 h-5" />
                     Konfirmasi ke Admin Twins
                   </button>
                   <button
-                    onClick={() => sendWhatsApp('6285333676191', 'NJM Audio')}
+                    onClick={() => sendWhatsApp('06281359812899', 'NJM Audio')}
                     className="w-full bg-green-600 hover:bg-green-700 text-white font-bold text-base py-4 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-md"
                   >
                     <Send className="w-5 h-5" />
